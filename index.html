@@ -142,7 +142,7 @@
       </nav>
 
       <div class="flex items-center space-x-3">
-        <button onclick="openContactModal()" class="bg-terracotta hover:bg-terracottaDark text-white text-sm font-medium px-4 sm:px-5 py-2.5 rounded-lg transition-all shadow-sm">
+        <button onclick="openContactModal()" class="bg-terracotta hover:bg-terracottaDark text-white text-sm font-medium px-4 sm:px-5 py-2.5 rounded-lg transition-all shadow-sm" data-track="open_question_modal">
           Обговорити питання
         </button>
       </div>
@@ -176,7 +176,7 @@
             </p>
 
             <div class="pt-2 flex flex-col sm:flex-row gap-3.5">
-              <button onclick="openContactModal()" class="inline-flex items-center justify-center bg-terracotta hover:bg-terracottaDark text-white font-medium px-6 py-3.5 rounded-lg transition-all shadow-sm text-base">
+              <button onclick="openContactModal()" class="inline-flex items-center justify-center bg-terracotta hover:bg-terracottaDark text-white font-medium px-6 py-3.5 rounded-lg transition-all shadow-sm text-base" data-track="open_question_modal">
                 Обговорити Ваше питання
               </button>
               <a href="#directions" class="inline-flex items-center justify-center bg-sand hover:bg-borderWarm/70 text-graphite border border-borderWarm font-medium px-6 py-3.5 rounded-lg transition-all text-base">
@@ -330,7 +330,7 @@
               <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-graphite">
                 Комплексний підбір нерухомості у Львові
               </h3>
-              <a href="https://leo.broker/" target="_blank" rel="noopener" class="inline-flex items-center text-sm font-medium text-terracotta hover:text-terracottaDark underline underline-offset-4">
+              <a href="https://leo.broker/" target="_blank" rel="noopener" class="inline-flex items-center text-sm font-medium text-terracotta hover:text-terracottaDark underline underline-offset-4" data-track="go_leo_broker">
                 Платформа для покупців leo.broker →
               </a>
             </div>
@@ -477,7 +477,7 @@
             Збережіть цю сторінку в закладки або надішліть знайомим, яким актуальне питання нерухомості у Львові.
           </p>
           <div class="pt-2 flex flex-wrap gap-3">
-            <button onclick="downloadVCard()" class="bg-terracotta hover:bg-terracottaDark text-white text-sm font-medium px-4 py-2.5 rounded-lg transition-colors">
+            <button onclick="downloadVCard()" class="bg-terracotta hover:bg-terracottaDark text-white text-sm font-medium px-4 py-2.5 rounded-lg transition-colors" data-track="save_vcard">
               Зберегти контакт у телефон
             </button>
             <button onclick="shareCard()" id="share-btn" class="bg-white/10 hover:bg-white/15 text-white text-sm font-medium px-4 py-2.5 rounded-lg transition-colors">
@@ -490,7 +490,7 @@
           <div class="space-y-3">
             <div class="text-xs uppercase tracking-wider text-cream/50 font-semibold">Прямий зв’язок</div>
             <div>
-              <a href="tel:+380676725900" class="text-lg font-semibold text-white hover:text-terracotta transition-colors">
+              <a href="tel:+380676725900" class="text-lg font-semibold text-white hover:text-terracotta transition-colors" data-track="call_phone">
                 +38 (067) 672-59-00
               </a>
             </div>
@@ -510,7 +510,7 @@
           <div class="space-y-3">
             <div class="text-xs uppercase tracking-wider text-cream/50 font-semibold">Екосистема та соцмережі</div>
             <div>
-              <a href="https://leo.broker/" target="_blank" rel="noopener" class="text-cream/90 hover:text-white font-medium">
+              <a href="https://leo.broker/" target="_blank" rel="noopener" class="text-cream/90 hover:text-white font-medium" data-track="go_leo_broker">
                 leo.broker — сервіс для покупців
               </a>
             </div>
@@ -545,19 +545,19 @@
         Оберіть зручний для Вас спосіб зв’язку з Миколою Ковалевським:
       </p>
       <div class="space-y-3">
-        <a href="tel:+380676725900" class="flex items-center justify-between w-full px-4 py-3 rounded-xl bg-terracotta text-white font-medium hover:bg-terracottaDark transition-colors">
+        <a href="tel:+380676725900" class="flex items-center justify-between w-full px-4 py-3 rounded-xl bg-terracotta text-white font-medium hover:bg-terracottaDark transition-colors" data-track="call_phone">
           <span>Зателефонувати</span>
           <span>+38 (067) 672-59-00</span>
         </a>
-        <a href="https://t.me/+380676725900" target="_blank" rel="noopener" class="flex items-center justify-between w-full px-4 py-3 rounded-xl bg-sand border border-borderWarm text-graphite font-medium hover:bg-borderWarm/60 transition-colors">
+        <a href="https://t.me/+380676725900" target="_blank" rel="noopener" class="flex items-center justify-between w-full px-4 py-3 rounded-xl bg-sand border border-borderWarm text-graphite font-medium hover:bg-borderWarm/60 transition-colors" data-track="open_telegram">
           <span>Написати у Telegram</span>
           <span>→</span>
         </a>
-        <a href="https://wa.me/380676725900" target="_blank" rel="noopener" class="flex items-center justify-between w-full px-4 py-3 rounded-xl bg-sand border border-borderWarm text-graphite font-medium hover:bg-borderWarm/60 transition-colors">
+        <a href="https://wa.me/380676725900" target="_blank" rel="noopener" class="flex items-center justify-between w-full px-4 py-3 rounded-xl bg-sand border border-borderWarm text-graphite font-medium hover:bg-borderWarm/60 transition-colors" data-track="open_whatsapp">
           <span>Написати у WhatsApp</span>
           <span>→</span>
         </a>
-        <a href="viber://chat?number=%2B380676725900" class="flex items-center justify-between w-full px-4 py-3 rounded-xl bg-sand border border-borderWarm text-graphite font-medium hover:bg-borderWarm/60 transition-colors">
+        <a href="viber://chat?number=%2B380676725900" class="flex items-center justify-between w-full px-4 py-3 rounded-xl bg-sand border border-borderWarm text-graphite font-medium hover:bg-borderWarm/60 transition-colors" data-track="open_viber">
           <span>Написати у Viber</span>
           <span>→</span>
         </a>
@@ -640,5 +640,19 @@
       }
     }
   </script>
+  <script>
+(function () {
+  document.addEventListener('click', function (event) {
+    const target = event.target.closest('[data-track]');
+    if (!target) return;
+
+    const action = target.getAttribute('data-track');
+    const href = target.getAttribute('href') || '';
+    const counts = JSON.parse(localStorage.getItem('dimleva_clicks') || '{}');
+    counts[action] = (counts[action] || 0) + 1;
+    localStorage.setItem('dimleva_clicks', JSON.stringify(counts));
+  });
+})();
+</script>
 </body>
 </html>
