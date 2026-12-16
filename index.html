@@ -646,26 +646,39 @@
       }
     }
   </script>
-  <script>
-  (function () {
-    document.addEventListener('click', function (event) {
-      const target = event.target.closest('[data-track]');
-      if (!target) return;
+<script>
+(function () {
+  const WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbz380hIPmRjLONq4bBEknX-fz49wqVBEm7Gyrs6eOOWwk5Kv4r8_1u-DhzmVucD2YVd_A/exec';
 
-      const action = target.getAttribute('data-track');
-      const href = target.getAttribute('href') || '';
-      const counts = JSON.parse(localStorage.getItem('dimleva_clicks') || '{}');
-      counts[action] = (counts[action] || 0) + 1;
-      localStorage.setItem('dimleva_clicks', JSON.stringify(counts));
+  document.addEventListener('click', function (event) {
+    const target = event.target.closest('[data-track]');
+    if (!target) return;
 
-      if (typeof window.gtag === 'function') {
-        window.gtag('event', action, {
-          link_url: href,
-          page_path: window.location.pathname
-        });
-      }
-    });
-  })();
-  </script>
+    const action = target.getAttribute('data-track');
+    const href = target.getAttribute('href') || '';
+    const path = window.location.pathname || '/';
+
+    const counts = JSON.parse(localStorage.getItem('dimleva_clicks') || '{}');
+    counts[action] = (counts[action] || 0) + 1;
+    localStorage.setItem('dimleva_clicks', JSON.stringify(counts));
+
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', action, {
+        link_url: href,
+        page_path: path
+      });
+    }
+
+    if (WEBHOOK_URL && WEBHOOK_URL.startsWith('https://')) {
+      fetch(WEBHOOK_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: action, href: href, path: path })
+      }).catch(function () {});
+    }
+  });
+})();
+</script>
 </body>
 </html>
