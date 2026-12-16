@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="uk" class="scroll-smooth">
 <head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TSLN82MV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Микола Ковалевський — ріелтор.укр | АН «Дім Лева» (Львів)</title>
@@ -641,18 +647,25 @@
     }
   </script>
   <script>
-(function () {
-  document.addEventListener('click', function (event) {
-    const target = event.target.closest('[data-track]');
-    if (!target) return;
+  (function () {
+    document.addEventListener('click', function (event) {
+      const target = event.target.closest('[data-track]');
+      if (!target) return;
 
-    const action = target.getAttribute('data-track');
-    const href = target.getAttribute('href') || '';
-    const counts = JSON.parse(localStorage.getItem('dimleva_clicks') || '{}');
-    counts[action] = (counts[action] || 0) + 1;
-    localStorage.setItem('dimleva_clicks', JSON.stringify(counts));
-  });
-})();
-</script>
+      const action = target.getAttribute('data-track');
+      const href = target.getAttribute('href') || '';
+      const counts = JSON.parse(localStorage.getItem('dimleva_clicks') || '{}');
+      counts[action] = (counts[action] || 0) + 1;
+      localStorage.setItem('dimleva_clicks', JSON.stringify(counts));
+
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', action, {
+          link_url: href,
+          page_path: window.location.pathname
+        });
+      }
+    });
+  })();
+  </script>
 </body>
 </html>
