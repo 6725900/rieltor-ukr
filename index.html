@@ -573,6 +573,50 @@
         </a>
       </div>
     </div>
+    <div class="mt-6 pt-5 border-t border-borderWarm">
+  <p class="text-sm font-medium text-graphite mb-3">
+    Або залиште короткий запит — зв'яжуся з Вами:
+  </p>
+  <form id="lead-form" class="space-y-3" onsubmit="submitLeadForm(event)">
+    <div>
+      <input
+        type="text"
+        id="lead-name"
+        name="name"
+        required
+        placeholder="Ваше ім'я"
+        class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-borderWarm text-sm text-graphite focus:outline-none focus:border-terracotta"
+      >
+    </div>
+    <div>
+      <input
+        type="text"
+        id="lead-contact"
+        name="contact"
+        required
+        placeholder="Телефон або @нік у Telegram / Viber"
+        class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-borderWarm text-sm text-graphite focus:outline-none focus:border-terracotta"
+      >
+    </div>
+    <div>
+      <textarea
+        id="lead-message"
+        name="message"
+        rows="2"
+        placeholder="Коротко про задачу (купівля, продаж, перевірка об'єкта у Львові...)"
+        class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-borderWarm text-sm text-graphite focus:outline-none focus:border-terracotta"
+      ></textarea>
+    </div>
+    <button
+      type="submit"
+      id="lead-submit-btn"
+      class="w-full py-3 px-4 rounded-xl bg-terracotta hover:bg-terracottaDark text-white font-medium text-sm transition-colors"
+    >
+      Надіслати запит
+    </button>
+    <p id="lead-status" class="text-xs text-charcoal hidden pt-1"></p>
+  </form>
+</div>
   </div>
 
   <script>
@@ -663,7 +707,64 @@
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
 }
+async function submitLeadForm(event) {
+  event.preventDefault();
 
+  const nameEl = document.getElementById('lead-name');
+  const contactEl = document.getElementById('lead-contact');
+  const messageEl = document.getElementById('lead-message');
+  const statusEl = document.getElementById('lead-status');
+  const btnEl = document.getElementById('lead-submit-btn');
+
+  const name = (nameEl?.value || '').trim();
+  const contact = (contactEl?.value || '').trim();
+  const message = (messageEl?.value || '').trim();
+
+  if (!name || !contact) return;
+
+  btnEl.disabled = true;
+  btnEl.textContent = 'Надсилаємо...';
+  statusEl.classList.remove('hidden');
+  statusEl.textContent = '';
+
+  const payload = {
+    type: 'lead_form',
+    action: `Заявка: ${name} | ${contact}`,
+    name: name,
+    contact: contact,
+    message: message,
+    href: message || window.location.href,
+    path: window.location.pathname || '/'
+  };
+
+  try {
+    if (typeof WEBHOOK_URL !== 'undefined' && WEBHOOK_URL) {
+      await fetch(WEBHOOK_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+    }
+
+    if (typeof gtag === 'function') {
+      gtag('event', 'lead_form_submit', {
+        event_category: 'engagement',
+        event_label: contact
+      });
+    }
+
+    statusEl.textContent = 'Дякуємо! Запит надіслано — зв’яжемося з Вами найближчим часом.';
+    statusEl.className = 'text-xs text-emerald-700 pt-1';
+    event.target.reset();
+  } catch (err) {
+    statusEl.textContent = 'Не вдалося надіслати через з’єднання. Скористайтеся прямим зв’язком вище.';
+    statusEl.className = 'text-xs text-red-700 pt-1';
+  } finally {
+    btnEl.disabled = false;
+    btnEl.textContent = 'Надіслати запит';
+  }
+}
     function shareCard() {
       const shareText = 'Микола Ковалевський — засновник АН «Дім Лева» (Львів, практика з 2005 року): https://ріелтор.укр';
       if (navigator.share) {
