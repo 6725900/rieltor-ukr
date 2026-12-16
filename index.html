@@ -607,31 +607,62 @@
       if (e.target === this) closeContactModal();
     });
 
-    function downloadVCard() {
-      const vcard = [
-        'BEGIN:VCARD',
-        'VERSION:3.0',
-        'N:Ковалевський;Микола;;;',
-        'FN:Микола Ковалевський — АН «Дім Лева»',
-        'ORG:АН «Дім Лева»',
-        'TITLE:Засновник АН «Дім Лева», ріелтор-консультант',
-        'TEL;TYPE=CELL,VOICE:+380676725900',
-        'URL:https://ріелтор.укр',
-        'ADR;TYPE=WORK:;;вул. Зелена, 91;Львів;;;Україна',
-        'PHOTO;VALUE=URI:https://ріелтор.укр/apple-touch-icon.png',
-        'END:VCARD'
-      ].join('\n');
+    async function downloadVCard() {
+  let photoLine = '';
 
-      const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'Mykola_Kovalevskyi_Dim_Leva.vcf';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
+  try {
+    const response = await fetch('/apple-touch-icon.png', { cache: 'force-cache' });
+    if (response.ok) {
+      const blob = await response.blob();
+      const base64 = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          const result = String(reader.result || '');
+          const commaIndex = result.indexOf(',');
+          resolve(commaIndex !== -1 ? result.slice(commaIndex + 1) : '');
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+
+      if (base64) {
+        const type = (blob.type || '').toLowerCase().includes('png') ? 'PNG' : 'JPEG';
+        photoLine = `PHOTO;ENCODING=b;TYPE=${type}:${base64}`;
+      }
     }
+  } catch (e) {
+    // Якщо фото не вдалося підтягнути, візитка все одно збережеться без фото
+  }
+
+  const lines = [
+    'BEGIN:VCARD',
+    'VERSION:3.0',
+    'N:Ковалевський;Микола;;;',
+    'FN:Микола Ковалевський — АН «Дім Лева»',
+    'ORG:АН «Дім Лева»',
+    'TITLE:Засновник АН «Дім Лева», ріелтор-консультант',
+    'TEL;TYPE=CELL,VOICE:+380676725900',
+    'URL:https://ріелтор.укр',
+    'ADR;TYPE=WORK:;;;вул. Зелена, 91;Львів;;;Україна'
+  ];
+
+  if (photoLine) {
+    lines.push(photoLine);
+  }
+
+  lines.push('END:VCARD');
+
+  const vcard = lines.join('\r\n');
+  const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'Mykola_Kovalevskyi_Dim_Leva.vcf';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
 
     function shareCard() {
       const shareText = 'Микола Ковалевський — засновник АН «Дім Лева» (Львів, практика з 2005 року): https://ріелтор.укр';
