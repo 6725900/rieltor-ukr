@@ -701,6 +701,7 @@
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
 }
+ const WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyNiy-fglPTHzg6tpVhF3cNUO3nXpTjAtROjZDXLHR3vRJ8BY-NSF-Tuyl6bPV_VPKn_Q/exec';
     
 async function submitLeadForm(event) {
   event.preventDefault();
@@ -779,9 +780,8 @@ async function submitLeadForm(event) {
     }
   </script>
 <script>
+ 
 (function () {
-  const WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyNiy-fglPTHzg6tpVhF3cNUO3nXpTjAtROjZDXLHR3vRJ8BY-NSF-Tuyl6bPV_VPKn_Q/exec';
-
   document.addEventListener('click', function (event) {
     const target = event.target.closest('[data-track]');
     if (!target) return;
